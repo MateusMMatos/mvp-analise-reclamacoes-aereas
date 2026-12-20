@@ -108,9 +108,10 @@ seção 3, são as da execução com pandas 2.3.3.
   da demora. A relação acompanha o desfecho declarado pelo consumidor: a parcela de reclamações
   dadas como resolvidas cai com os dias quase tanto quanto a de nota 5.
 - **H2: muda pouco.** O tempo médio de resposta varia cerca de 1 dia entre o grupo de problema mais
-  rápido e o mais lento (de 5,09 a 6,15 dias). O tempo de resposta varia muito mais entre as
-  empresas do que entre os tipos de problema: a empresa explica 23,30% da variação do tempo, e o
-  grupo de problema, 1,98%.
+  rápido e o mais lento (de 5,09 a 6,15 dias). As diferenças entre os grupos de problema explicam
+  1,98% da variação do tempo de resposta. Na comparação entre empresas, a parcela explicada é de
+  23,30% com quatro blocos (Azul, Latam, Gol e as demais juntas) e de 38,06% com cada empresa em
+  separado.
 
 ## Limitações
 
