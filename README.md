@@ -5,11 +5,10 @@
 Projeto final (MVP) da Sprint 4, Análise de Dados e Boas Práticas, da Pós-Graduação em Ciência de
 Dados e Analytics. Trabalho individual.
 
-O trabalho é uma análise exploratória, seguida do pré-processamento dos dados, das 103.340
-reclamações que consumidores registraram contra companhias aéreas no Consumidor.gov.br ao longo de
-2025. Os dados são publicados pela Agência Nacional de Aviação Civil (ANAC) em seu portal de dados
-abertos. Não há treinamento de modelo: o trabalho termina com os dados preparados e com as perguntas
-respondidas.
+O trabalho faz a análise exploratória e o pré-processamento das 103.340 reclamações que consumidores
+registraram contra companhias aéreas no Consumidor.gov.br ao longo de 2025. Os dados são publicados
+pela Agência Nacional de Aviação Civil (ANAC) em seu portal de dados abertos. Não há treinamento de
+modelo: o trabalho termina com os dados preparados e com as perguntas respondidas.
 
 Todo o trabalho está em um único arquivo, [`notebook.ipynb`](notebook.ipynb), que reúne o código, os
 resultados, as interpretações, as decisões e as limitações.
@@ -17,8 +16,7 @@ resultados, as interpretações, as decisões e as limitações.
 ## Perguntas
 
 No Consumidor.gov.br, a empresa tem até 10 dias para responder à reclamação, e depois o consumidor
-pode dar uma nota de 1 a 5 ao atendimento. O trabalho examina como essas duas informações se
-comportam:
+pode dar uma nota de 1 a 5 ao atendimento. O trabalho examina o tempo de resposta e essa nota:
 
 | | Pergunta |
 |---|---|
@@ -50,8 +48,8 @@ O notebook lê esse arquivo pelo endereço público do repositório, sem login, 
 https://raw.githubusercontent.com/MateusMMatos/mvp-analise-reclamacoes-aereas/main/dados/dadosconsumidor2025.zip
 ```
 
-O repositório redistribui somente o arquivo original da ANAC. Nenhuma versão modificada dos dados é
-publicada: todo o tratamento acontece no notebook e é refeito a cada execução.
+O repositório redistribui somente o arquivo original da ANAC. Todo o tratamento acontece no notebook
+e é refeito a cada execução.
 
 ## Como executar
 
@@ -63,8 +61,11 @@ Não é preciso instalar bibliotecas, enviar arquivos nem informar credenciais. 
 Matplotlib e seaborn, que já vêm instalados no Colab, e registra na seção 3 as versões em uso. Não
 há operações aleatórias, e por isso os resultados são os mesmos em toda execução.
 
-O código foi testado do início ao fim com pandas 2.3.3 e com pandas 3.1.2 (Matplotlib 3.11.2 e
-seaborn 0.13.2), com resultados iguais nas duas versões.
+O notebook foi executado do início ao fim no Google Colab em 19/12/2026, com Python 3.13.18,
+pandas 2.2.3, Matplotlib 3.10.0 e seaborn 0.13.2. O código também foi testado fora do Colab, com
+pandas 2.3.3 e com pandas 3.1.2 (Python 3.14.4, Matplotlib 3.11.2 e seaborn 0.13.2), e os números
+coincidem nas três execuções. As saídas gravadas no notebook, inclusive as versões impressas na
+seção 3, são as da execução com pandas 2.3.3.
 
 ## Estrutura do notebook
 
@@ -100,10 +101,10 @@ seaborn 0.13.2), com resultados iguais nas duas versões.
 **Respostas.**
 
 - **H1: sim, dentro de cada uma das três maiores empresas, como associação fraca** (correlação de
-  Spearman de -0,14 a -0,22). Na Azul, na Latam e na Gol, a parcela de nota 5 diminui conforme a
-  resposta demora mais: de 81,28% para 55,54% na Azul, de 78,12% para 42,01% na Gol e de 66,69%
-  para 34,73% na Latam. No conjunto das empresas, a relação, lida sozinha, engana: a queda que
-  aparece no dia 9 vem, em grande parte, da troca das empresas que respondem em cada dia, e não
+  Spearman de -0,14 a -0,22). Na Azul, na Gol e na Latam, a parcela de nota 5 diminui conforme a
+  resposta demora mais: de 81,28% para 55,54% na Azul, de 78,12% para 42,01% na Gol e de 66,69% para
+  34,73% na Latam. No conjunto das empresas, a leitura da relação fica distorcida, porque a queda
+  que aparece no dia 9 vem, em grande parte, da troca das empresas que respondem em cada dia, e não
   da demora. A relação acompanha o desfecho declarado pelo consumidor: a parcela de reclamações
   dadas como resolvidas cai com os dias quase tanto quanto a de nota 5.
 - **H2: muda pouco.** O tempo médio de resposta varia cerca de 1 dia entre o grupo de problema mais
@@ -120,7 +121,7 @@ seaborn 0.13.2), com resultados iguais nas duas versões.
 - As 938 reclamações sem resposta não têm tempo de resposta e ficam fora das duas perguntas.
 - A análise é descritiva: não há teste de hipótese nem modelo, e as conclusões valem para as
   reclamações de 2025.
-- A correção das 312 datas se apoia na coerência do próprio arquivo, e não em confirmação da ANAC.
+- A correção dos 312 tempos se apoia na coerência do próprio arquivo, sem confirmação da ANAC.
 
 A seção 6.2 do notebook detalha as incertezas, as limitações e os próximos passos.
 
